@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training System Admin Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1e1e2e;
+            --dark-secondary: #2a2a3e;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.1);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            backdrop-filter: blur(20px);
+            background: var(--glass);
+            box-shadow: var(--shadow);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Left Panel - Info */
+        .info-panel {
+            flex: 0 0 40%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        
+        .app-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+            box-shadow: 0 8px 32px rgba(240, 147, 251, 0.3);
+        }
+        
+        .app-name {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, white, rgba(255, 255, 255, 0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .info-title {
+            font-size: 36px;
+            margin-bottom: 24px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-description {
+            line-height: 1.7;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-size: 18px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features-list {
+            list-style-type: none;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .features-list i {
+            margin-right: 16px;
+            color: var(--accent);
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Right Panel - Admin Content */
+        .admin-panel {
+            flex: 1;
+            background: white;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        
+        .user-role {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .logout-btn {
+            color: var(--danger);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .logout-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Login Form */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            animation: slideInUp 0.8s ease;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: var(--light);
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 16px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+        
+        .tab.active {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .tab:hover:not(.active) {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+        }
+        
+        .btn-accent:hover {
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.4);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .status-success {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
+        
+        .status-error {
+            background: linear-gradient(135deg, #fef2f2, #fecaca);
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+        
+        .status-info {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            color: var(--primary);
+            border: 1px solid #93c5fd;
+        }
+        
+        .status-message i {
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--light), #f1f5f9);
+            font-weight: 700;
+            color: var(--text);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 6px;
+            transition: width 0.8s ease;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-success {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            color: var(--warning);
+        }
+        
+        .badge-danger {
+            background: linear-gradient(135deg, #fef2f2, #fecaca);
+            color: var(--danger);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Course Cards */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .course-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .course-id {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .course-body {
+            padding: 20px;
+        }
+        
+        .course-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            font-size: 14px;
+        }
+        
+        .course-users {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .course-date {
+            color: var(--text-light);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1000px;
+            }
+            
+            .info-panel {
+                flex: 0 0 35%;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+                max-width: 600px;
+            }
+            
+            .info-panel, .admin-panel {
+                padding: 40px 30px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .info-panel, .admin-panel {
+                padding: 30px 20px;
+            }
+            
+            .user-info {
+                padding: 16px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-avatar {
+                margin-bottom: 12px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel - Info -->
+        <div class="info-panel">
+            <div class="app-logo">
+                <div class="logo-icon">TS</div>
+                <div class="app-name">Training System</div>
+            </div>
+            
+            <h2 class="info-title">Admin Portal</h2>
+            <p class="info-description">Manage training materials, monitor user progress, and assign courses to users with our comprehensive admin tools.</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-shield-alt"></i> Secure authentication system</li>
+                <li><i class="fas fa-upload"></i> Upload training materials</li>
+                <li><i class="fas fa-chart-line"></i> Monitor user progress</li>
+                <li><i class="fas fa-tags"></i> Assign courses to users</li>
+                <li><i class="fas fa-cogs"></i> Advanced configuration options</li>
+            </ul>
+        </div>
+        
+        <!-- Right Panel - Admin Content -->
+        <div class="admin-panel">
+            <!-- Login Form (shown by default) -->
+            <div id="login-section" class="login-form">
+                <h2 class="login-title">Admin Login</h2>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button id="login-btn" class="btn btn-block">
+                    <span id="login-text">Login</span>
+                    <i id="login-spinner" class="fas fa-spinner fa-spin hidden"></i>
+                </button>
+                
+                <div id="login-error" class="status-message status-error hidden">
+                    <i class="fas fa-exclamation-circle"></i> Invalid credentials. Please try again.
+                </div>
+                
+                <div class="status-message status-info" style="margin-top: 30px;">
+                    <i class="fas fa-info-circle"></i> Use  <strong>admin</strong> as username and <strong>password</strong> as password to login.
+                </div>
+            </div>
+            
+            <!-- Admin Content (hidden by default) -->
+            <div id="admin-content" class="hidden">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrator (admin)</div>
+                        <div class="user-role">System Administrator</div>
+                    </div>
+                    <a href="#" id="logout-btn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+                
+                <!-- Tabs Navigation -->
+                <div class="tabs">
+                    <div class="tab active" data-tab="upload">Upload Training</div>
+                    <div class="tab" data-tab="courses">Available Courses</div>
+                    <div class="tab" data-tab="progress">Monitor Progress</div>
+                    <div class="tab" data-tab="tagging">User Tagging</div>
+                </div>
+                
+                <!-- Upload Tab -->
+                <div id="upload-tab" class="tab-content active">
+                    <h2>Upload Training Material</h2>
+                    <p>Upload new training materials to make them available to users.</p>
+                    
+                    <div class="form-group">
+                        <label for="training-name">Training Name</label>
+                        <input type="text" id="training-name" placeholder="Enter training name" value="security">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="training-file">Training Material (PDF)</label>
+                        <input type="file" id="training-file" accept=".pdf">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="training-description">Description (Optional)</label>
+                        <textarea id="training-description" rows="3" placeholder="Enter a description for this training material"></textarea>
+                    </div>
+                    
+                    <button id="upload-btn" class="btn btn-accent btn-block">Upload Training Material</button>
+                    
+                    <div id="upload-status" class="status-message status-success hidden">
+                        <i class="fas fa-check-circle"></i> Training material uploaded successfully!
+                    </div>
+                    <div id="upload-error" class="status-message status-error hidden">
+                        <i class="fas fa-exclamation-circle"></i> Error uploading training material.
+                    </div>
+                </div>
+                
+                <!-- Courses Tab -->
+                <div id="courses-tab" class="tab-content">
+                    <h2>Available Training Courses</h2>
+                    <p>View and manage all available training courses in the system.</p>
+                    
+                    <div class="form-group">
+                        <input type="text" id="course-filter" placeholder="Search courses...">
+                    </div>
+                    
+                    <div class="courses-grid" id="courses-container">
+                        <!-- Courses will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Progress Tab -->
+                <div id="progress-tab" class="tab-content">
+                    <h2>User Progress Monitoring</h2>
+                    <p>Track and monitor user progress across all training materials.</p>
+                    
+                    <div class="form-group">
+                        <label for="progress-filter">Filter Users</label>
+                        <input type="text" id="progress-filter" placeholder="Search by user name or ID">
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Training</th>
+                                    <th>Progress</th>
+                                    <th>Status</th>
+                                    <th>Last Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe (user001)</td>
+                                    <td>Security Training</td>
+                                    <td>
+                                        <div>85% Complete</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2023-10-15 14:30</td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson (user003)</td>
+                                    <td>Security Training</td>
+                                    <td>
+                                        <div>45% Complete</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 45%"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-warning">In Progress</span></td>
+                                    <td>2023-10-14 09:15</td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Chen (user004)</td>
+                                    <td>Security Training</td>
+                                    <td>
+                                        <div>10% Complete</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 10%"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-warning">In Progress</span></td>
+                                    <td>2023-10-13 16:45</td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Davis (user005)</td>
+                                    <td>Security Training</td>
+                                    <td>
+                                        <div>0% Complete</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-danger">Not Started</span></td>
+                                    <td>2023-10-10 11:20</td>
+                                </tr>
+                                <tr>
+                                    <td>Alex Rodriguez (user006)</td>
+                                    <td>Security Training</td>
+                                    <td>
+                                        <div>100% Complete</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 100%"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2023-10-12 15:40</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Tagging Tab -->
+                <div id="tagging-tab" class="tab-content">
+                    <h2>Course Tagging</h2>
+                    <p>Assign training courses to specific users or user groups.</p>
+                    
+                    <div class="form-group">
+                        <label for="select-user">Select User</label>
+                        <select id="select-user">
+                            <option value="">Choose a user...</option>
+                            <option value="user001">John Doe (user001)</option>
+                            <option value="user003">Sarah Johnson (user003)</option>
+                            <option value="user004">Mike Chen (user004)</option>
+                            <option value="user005">Emma Davis (user005)</option>
+                            <option value="user006">Alex Rodriguez (user006)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="select-training">Select Training</label>
+                        <select id="select-training">
+                            <option value="">Choose a training...</option>
+                            <option value="security">Security Training</option>
+                            <option value="compliance">Compliance Training</option>
+                            <option value="safety">Workplace Safety</option>
+                            <option value="ethics">Business Ethics</option>
+                            <option value="diversity">Diversity & Inclusion</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="due-date">Due Date (Optional)</label>
+                        <input type="date" id="due-date">
+                    </div>
+                    
+                    <button id="assign-btn" class="btn btn-accent btn-block">Assign Training</button>
+                    
+                    <div id="assign-status" class="status-message status-success hidden">
+                        <i class="fas fa-check-circle"></i> Training assigned successfully!
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Current Assignments</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Training</th>
+                                    <th>Assigned On</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe (user001)</td>
+                                    <td>Security Training</td>
+                                    <td>2023-10-01</td>
+                                    <td>2023-10-31</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="btn">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson (user003)</td>
+                                    <td>Security Training</td>
+                                    <td>2023-10-05</td>
+                                    <td>2023-10-31</td>
+                                    <td><span class="badge badge-warning">In Progress</span></td>
+                                    <td><button class="btn">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Chen (user004)</td>
+                                    <td>Compliance Training</td>
+                                    <td>2023-10-10</td>
+                                    <td>2023-11-15</td>
+                                    <td><span class="badge badge-danger">Not Started</span></td>
+                                    <td><button class="btn">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Davis (user005)</td>
+                                    <td>Workplace Safety</td>
+                                    <td>2023-10-12</td>
+                                    <td>2023-11-20</td>
+                                    <td><span class="badge badge-danger">Not Started</span></td>
+                                    <td><button class="btn">Edit</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication state management (using sessionStorage for better security)
+        const AuthManager = {
+            isLoggedIn: () => sessionStorage.getItem('adminLoggedIn') === 'true',
+            login: () => {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                console.log('User logged in successfully');
+            },
+            logout: () => {
+                sessionStorage.removeItem('adminLoggedIn');
+                console.log('User logged out');
+            }
+        };
+
+        // UI Manager for smooth transitions
+        const UIManager = {
+            showLoginSection: () => {
+                const loginSection = document.getElementById('login-section');
+                const adminContent = document.getElementById('admin-content');
+                
+                loginSection.classList.remove('hidden');
+                adminContent.classList.add('hidden');
+                
+                // Clear form fields
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('login-error').classList.add('hidden');
+            },
+            
+            showAdminContent: () => {
+                const loginSection = document.getElementById('login-section');
+                const adminContent = document.getElementById('admin-content');
+                
+                loginSection.classList.add('hidden');
+                adminContent.classList.remove('hidden');
+            },
+            
+            showLoginError: (message = 'Invalid credentials. Please try again.') => {
+                const errorDiv = document.getElementById('login-error');
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                errorDiv.classList.remove('hidden');
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    errorDiv.classList.add('hidden');
+                }, 5000);
+            },
+            
+            showLoginSpinner: (show = true) => {
+                const loginText = document.getElementById('login-text');
+                const loginSpinner = document.getElementById('login-spinner');
+                const loginBtn = document.getElementById('login-btn');
+                
+                if (show) {
+                    loginText.textContent = 'Logging in...';
+                    loginSpinner.classList.remove('hidden');
+                    loginBtn.disabled = true;
+                } else {
+                    loginText.textContent = 'Login';
+                    loginSpinner.classList.add('hidden');
+                    loginBtn.disabled = false;
+                }
+            }
+        };
+
+        // Tab Manager
+        const TabManager = {
+            init: () => {
+                const tabs = document.querySelectorAll('.tab');
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => TabManager.switchTab(tab));
+                });
+            },
+            
+            switchTab: (selectedTab) => {
+                const tabId = selectedTab.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                selectedTab.classList.add('active');
+                
+                // Show active tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                
+                // If courses tab is selected, refresh courses
+                if (tabId === 'courses') {
+                    CourseManager.loadCourses();
+                }
+                
+                console.log(`Switched to tab: ${tabId}`);
+            }
+        };
+
+        // API Manager for server communication
+        const APIManager = {
+            uploadTraining: async (trainingName, file, description) => {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                try {
+                    const response = await fetch(`http://localhost:9001/admin/upload_training?training_name=${encodeURIComponent(trainingName)}`, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                        },
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const data = await response.json();
+                    return { success: true, data };
+                } catch (error) {
+                    console.error('Error uploading training:', error);
+                    return { success: false, error: error.message };
+                }
+            },
+            
+            getCourses: async () => {
+                // This would be replaced with an actual API call
+                // For now, we'll simulate a response
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve({
+                            success: true,
+                            data: [
+                                {
+                                    id: 'security',
+                                    name: 'Security Training',
+                                    description: 'Learn about data security best practices, password policies, and how to handle sensitive information.',
+                                    users: 125,
+                                    lastUpdated: '2023-10-10'
+                                },
+                                {
+                                    id: 'compliance',
+                                    name: 'Compliance Training',
+                                    description: 'Understand regulatory requirements and compliance standards for our industry.',
+                                    users: 98,
+                                    lastUpdated: '2023-09-25'
+                                },
+                                {
+                                    id: 'safety',
+                                    name: 'Workplace Safety',
+                                    description: 'Essential safety procedures and emergency protocols for the workplace.',
+                                    users: 156,
+                                    lastUpdated: '2023-10-05'
+                                },
+                                {
+                                    id: 'ethics',
+                                    name: 'Business Ethics',
+                                    description: 'Guidelines for ethical decision making and professional conduct in business.',
+                                    users: 87,
+                                    lastUpdated: '2023-09-18'
+                                },
+                                {
+                                    id: 'diversity',
+                                    name: 'Diversity & Inclusion',
+                                    description: 'Creating an inclusive workplace that values diversity and promotes equality.',
+                                    users: 112,
+                                    lastUpdated: '2023-10-12'
+                                }
+                            ]
+                        });
+                    }, 800);
+                });
+            }
+        };
+
+        // Course Manager for handling course-related functionality
+        const CourseManager = {
+            loadCourses: async () => {
+                const coursesContainer = document.getElementById('courses-container');
+                coursesContainer.innerHTML = '<div class="status-message status-info"><i class="fas fa-spinner fa-spin"></i> Loading courses...</div>';
+                
+                const response = await APIManager.getCourses();
+                
+                if (response.success) {
+                    CourseManager.displayCourses(response.data);
+                } else {
+                    coursesContainer.innerHTML = '<div class="status-message status-error"><i class="fas fa-exclamation-circle"></i> Failed to load courses. Please try again later.</div>';
+                }
+            },
+            
+            displayCourses: (courses) => {
+                const coursesContainer = document.getElementById('courses-container');
+                
+                if (courses.length === 0) {
+                    coursesContainer.innerHTML = '<div class="status-message status-info"><i class="fas fa-info-circle"></i> No courses available.</div>';
+                    return;
+                }
+                
+                coursesContainer.innerHTML = '';
+                
+                courses.forEach(course => {
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'course-card';
+                    
+                    courseCard.innerHTML = `
+                        <div class="course-header">
+                            <div class="course-title">${course.name}</div>
+                            <div class="course-id">ID: ${course.id}</div>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">${course.description}</p>
+                            <div class="course-meta">
+                                <div class="course-users"><i class="fas fa-users"></i> ${course.users} users</div>
+                                <div class="course-date">Updated: ${course.lastUpdated}</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    coursesContainer.appendChild(courseCard);
+                });
+            }
+        };
+
+        // Upload Manager for handling file uploads
+        const UploadManager = {
+            init: () => {
+                const uploadBtn = document.getElementById('upload-btn');
+                uploadBtn.addEventListener('click', UploadManager.handleUpload);
+            },
+            
+            handleUpload: async () => {
+                const trainingName = document.getElementById('training-name').value;
+                const fileInput = document.getElementById('training-file');
+                const description = document.getElementById('training-description').value;
+                
+                if (!trainingName) {
+                    alert('Please enter a training name');
+                    return;
+                }
+                
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert('Please select a file to upload');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                
+                // Show uploading status
+                const uploadStatus = document.getElementById('upload-status');
+                const uploadError = document.getElementById('upload-error');
+                
+                uploadStatus.classList.add('hidden');
+                uploadError.classList.add('hidden');
+                
+                uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+                uploadBtn.disabled = true;
+                
+                // Call the API
+                const result = await APIManager.uploadTraining(trainingName, file, description);
+                
+                // Reset button state
+                uploadBtn.innerHTML = 'Upload Training Material';
+                uploadBtn.disabled = false;
+                
+                if (result.success) {
+                    uploadStatus.classList.remove('hidden');
+                    uploadStatus.innerHTML = `<i class="fas fa-check-circle"></i> Training material "${trainingName}" uploaded successfully!`;
+                    
+                    // Clear form
+                    fileInput.value = '';
+                    document.getElementById('training-description').value = '';
+                    
+                    // Auto-hide success message after 5 seconds
+                    setTimeout(() => {
+                        uploadStatus.classList.add('hidden');
+                    }, 5000);
+                } else {
+                    uploadError.classList.remove('hidden');
+                    uploadError.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error uploading training material: ${result.error}`;
+                }
+            }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is already logged in
+            if (AuthManager.isLoggedIn()) {
+                UIManager.showAdminContent();
+            } else {
+                UIManager.showLoginSection();
+            }
+            
+            // Set up login functionality
+            document.getElementById('login-btn').addEventListener('click', () => {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple validation
+                if (!username || !password) {
+                    UIManager.showLoginError('Please enter both username and password');
+                    return;
+                }
+                
+                UIManager.showLoginSpinner(true);
+                
+                // Simulate authentication (replace with actual API call)
+                setTimeout(() => {
+                    UIManager.showLoginSpinner(false);
+                    
+                    if (username === 'admin' && password === 'password') {
+                        AuthManager.login();
+                        UIManager.showAdminContent();
+                    } else {
+                        UIManager.showLoginError();
+                    }
+                }, 1500);
+            });
+            
+            // Set up logout functionality
+            document.getElementById('logout-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                AuthManager.logout();
+                UIManager.showLoginSection();
+            });
+            
+            // Initialize tabs
+            TabManager.init();
+            
+            // Initialize upload functionality
+            UploadManager.init();
+            
+            // Load courses if we're on the courses tab
+            if (document.getElementById('courses-tab').classList.contains('active')) {
+                CourseManager.loadCourses();
+            }
+            
+            // Add keyboard support for login form
+            document.getElementById('password').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('login-btn').click();
+                }
+            });
+            
+            console.log('Admin portal initialized successfully');
+        });
+    </script>
+</body>
+</html>

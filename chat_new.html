@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Teams - Data Security Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #f5f5f5;
+            overflow: hidden;
+        }
+        
+        /* Teams Sidebar */
+        .teams-sidebar {
+            width: 70px;
+            background-color: #464775;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0;
+        }
+        
+        .teams-icon {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #464775;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .sidebar-item {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        
+        .sidebar-item.active {
+            background-color: #6264A7;
+        }
+        
+        .sidebar-item:hover {
+            background-color: #6264A7;
+        }
+        
+        /* Main App Container */
+        .app-container {
+            display: flex;
+            flex: 1;
+        }
+        
+        /* Left Sidebar */
+        .left-sidebar {
+            width: 320px;
+            background-color: white;
+            border-right: 1px solid #e1e1e1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .search-bar {
+            padding: 16px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #e1e1e1;
+            background-color: #f3f2f1;
+        }
+        
+        .nav-section {
+            padding: 16px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .nav-header {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #616161;
+            font-size: 14px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+            color: #424242;
+        }
+        
+        .nav-item.active {
+            color: #464775;
+            font-weight: 600;
+        }
+        
+        .nav-item i {
+            margin-right: 12px;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .contact-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .contact-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #6264A7;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-name {
+            font-weight: 500;
+        }
+        
+        .contact-email {
+            font-size: 12px;
+            color: #616161;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .chat-header {
+            padding: 16px;
+            border-bottom: 1px solid #e1e1e1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .chat-subtitle {
+            font-size: 14px;
+            color: #616161;
+            margin-top: 4px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .message {
+            max-width: 70%;
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .bot-message {
+            background-color: #e9e9e9;
+            margin-right: auto;
+        }
+        
+        .user-message {
+            background-color: #d4e7f7;
+            margin-left: auto;
+        }
+        
+        .message > div {
+            word-wrap: break-word; 
+            white-space: pre-wrap; 
+        }
+
+        .message ul, .message ol {
+            padding-left: 20px;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+        
+        .message li {
+            word-wrap: break-word;
+            margin-bottom: 4px;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #616161;
+            margin-top: 4px;
+            text-align: right;
+        }
+        
+        .training-card {
+            background-color: #f1f1f1;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        .training-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .training-description {
+            font-size: 14px;
+            color: #616161;
+            margin-bottom: 12px;
+        }
+        
+        .training-meta {
+            font-size: 12px;
+            color: #616161;
+        }
+        
+        .chat-input-container {
+            padding: 16px;
+            border-top: 1px solid #e1e1e1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 4px;
+            border: 1px solid #e1e1e1;
+            margin-right: 12px;
+        }
+        
+        .send-button {
+            background-color: #6264A7;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .send-button:hover {
+            background-color: #464775;
+        }
+        
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 40px;
+            background-color: white;
+            border-left: 1px solid #e1e1e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0;
+        }
+        
+        .status-indicator {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #6bb700;
+            margin-bottom: 20px;
+        }
+        
+        /* Training specific styles */
+        .question {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .answer-feedback {
+            margin-top: 8px;
+            padding: 8px;
+            background-color: #f7f7f7;
+            border-radius: 4px;
+            border-left: 3px solid #6bb700;
+        }
+        
+        .score-display {
+            text-align: center;
+            padding: 16px;
+            background-color: #e1f0ff;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        
+        .score-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0078d4;
+        }
+
+        /* Confirmation buttons */
+        .confirmation-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .confirmation-button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .confirmation-button.yes {
+            background-color: #6bb700;
+            color: white;
+        }
+        
+        .confirmation-button.yes:hover {
+            background-color: #5a9e00;
+        }
+        
+        .confirmation-button.no {
+            background-color: #d13438;
+            color: white;
+        }
+        
+        .confirmation-button.no:hover {
+            background-color: #b02e32;
+        }
+
+        .confirmation-message {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="teams-sidebar">
+        <div class="teams-icon">MS</div>
+        <div class="sidebar-item active"><i class="fas fa-comment-alt"></i></div>
+        <div class="sidebar-item"><i class="fas fa-teams"></i></div>
+        <div class="sidebar-item"><i class="fas fa-calendar"></i></div>
+        <div class="sidebar-item"><i class="fas fa-calls"></i></div>
+        <div class="sidebar-item"><i class="fas fa-files"></i></div>
+        <div class="sidebar-item"><i class="fas fa-ellipsis-h"></i></div>
+    </div>
+    
+    <div class="app-container">
+        <div class="left-sidebar">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search">
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-header">New Chat</div>
+                <div class="nav-item active">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Data Security Training</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Data Security & Compliance</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-header">Contacts</div>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="contact-avatar">S</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Sarah Johnson</div>
+                            <div class="contact-email">sarah.johnson@company.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">M</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Mike Chen</div>
+                            <div class="contact-email">mike.chen@company.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">E</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Emma Davis</div>
+                            <div class="contact-email">emma.davis@company.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">A</div>
+                        <div class="contact-info">
+                            <div class="contact-name">Alex Rodriguez</div>
+                            <div class="contact-email">alex.rodriguez@company.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">J</div>
+                        <div class="contact-info">
+                            <div class="contact-name">John Doe</div>
+                            <div class="contact-email">john.doe@example.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="chat-header">
+                <div>
+                    <div class="chat-title">Data Security Training</div>
+                    <div class="chat-subtitle">Data Security & Compliance</div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="training-card">
+                    <div class="training-title">Why Data Integrity Matters</div>
+                    <div class="training-description">A 2-minute overview of data integrity principles and why they're crucial for business operations.</div>
+                    <div class="training-meta">05:53 PM</div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="message-input" placeholder="Type your answer...">
+                <button class="send-button" id="send-button">Send</button>
+            </div>
+        </div>
+        
+        <div class="right-sidebar">
+            <div class="status-indicator"></div>
+            <i class="fas fa-video" style="margin-bottom: 20px;"></i>
+            <i class="fas fa-info-circle" style="margin-bottom: 20px;"></i>
+            <i class="fas fa-participants"></i>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+            
+            let sessionId = null;
+            let trainingActive = true;
+            let pendingRemediationContent = null; // Store the 3rd message for later
+            
+            // Start training when page loads
+            startTraining();
+            
+            // Send message on button click
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Function to start training
+            async function startTraining() {
+                try {
+                    const response = await fetch('http://localhost:9001/training/start/', {
+                        method: 'POST',
+                        headers: {
+                            'accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            user_id: "001",
+                            training_name: "security"
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    sessionId = data.session_id;
+                    
+                    // Add initial question to chat
+                    if (data.bot_response && data.bot_response.length > 0) {
+                        addMessage('Let\'s evaluate your knowledge.', 'bot');
+                        const questionMessage = data.bot_response.find(msg => 
+                            msg.content && msg.content.trim().length > 0
+                        );
+                        
+                        if (questionMessage) {
+                            addMessage(questionMessage.content, 'bot');
+                        }
+                    } else {
+                        addMessage('Let\'s evaluate your knowledge.', 'bot');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error starting training:', error);
+                    addMessage('Failed to start training session. Please try again.', 'bot');
+                }
+            }
+            
+            // Function to send message
+            async function sendMessage() {
+                const message = messageInput.value.trim();
+                if (!message || !trainingActive) return;
+                
+                // Add user message to chat
+                addMessage(message, 'user');
+                messageInput.value = '';
+                
+                try {
+                    const response = await fetch('http://localhost:9001/training/answer', {
+                        method: 'POST',
+                        headers: {
+                            'accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            session_id: sessionId,
+                            answer: message
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    // Process bot response
+                    if (data.bot_response && data.bot_response.length > 0) {
+                        handleBotResponse(data);
+                    }
+                    
+                } catch (error) {
+                    console.error('Error sending message:', error);
+                    addMessage('Failed to send message. Please try again.', 'bot');
+                }
+            }
+            
+            // Function to handle bot response with remediation logic
+            function handleBotResponse(data) {
+                const hasRemediation = data.remediation === true;
+                const messages = data.bot_response;
+                
+                if (hasRemediation && messages.length >= 3) {
+                    // For remediation: show 1st message, then 2nd with confirmation, hold 3rd
+                    if (messages[0] && messages[0].content && messages[0].content.trim().length > 0) {
+                        addMessage(messages[0].content, 'bot');
+                    }
+                    
+                    if (messages[1] && messages[1].content && messages[1].content.trim().length > 0) {
+                        addMessageWithConfirmation(messages[1].content);
+                    }
+                    
+                    // Store the 3rd message for later
+                    if (messages[2] && messages[2].content && messages[2].content.trim().length > 0) {
+                        pendingRemediationContent = messages[2].content;
+                    }
+                    
+                } else {
+                    // Normal flow: display all messages
+                    messages.forEach(msg => {
+                        if (msg.content && msg.content.trim().length > 0) {
+                            addMessage(msg.content, 'bot');
+                            
+                            // Check if training is complete
+                            if (msg.content.includes('Training Complete!')) {
+                                trainingActive = false;
+                                const scoreMatch = msg.content.match(/Final Score: (\d+\/\d+)/);
+                                if (scoreMatch) {
+                                    addScoreDisplay(scoreMatch[1]);
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            // Function to add message with Yes/No confirmation buttons
+            function addMessageWithConfirmation(content) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', 'bot-message');
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                const formattedContent = marked.parse(content);
+                
+                messageDiv.innerHTML = `
+                    <div>${formattedContent}</div>
+                    <div class="confirmation-message">
+                        <strong>Would you like to continue?</strong>
+                        <div class="confirmation-buttons">
+                            <button class="confirmation-button yes" onclick="handleConfirmation(true)">Yes</button>
+                            <button class="confirmation-button no" onclick="handleConfirmation(false)">No</button>
+                        </div>
+                    </div>
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Global function to handle confirmation (needs to be global for onclick)
+            window.handleConfirmation = function(userChoice) {
+                // Remove the confirmation buttons by finding the last message with buttons
+                const lastMessage = chatMessages.querySelector('.message:last-child .confirmation-message');
+                if (lastMessage) {
+                    const result = userChoice ? 'Yes' : 'No';
+                    lastMessage.innerHTML = `<strong>Would you like to continue?</strong><br><em>User selected: ${result}</em>`;
+                }
+                
+                if (userChoice && pendingRemediationContent) {
+                    // User clicked Yes, show the 3rd message
+                    addMessage(pendingRemediationContent, 'bot');
+                    pendingRemediationContent = null; // Clear the pending content
+                } else if (!userChoice) {
+                    // User clicked No, you might want to handle this case
+                    addMessage('Training session paused. You can continue later.', 'bot');
+                }
+            };
+            
+            // Function to add message to chat
+            function addMessage(content, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'bot' ? 'bot-message' : 'user-message');
+                
+                // Format the current time
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                // Use the Marked.js library to convert markdown to HTML
+                const formattedContent = sender === 'bot' ? marked.parse(content) : content;
+
+                messageDiv.innerHTML = `
+                    <div>${formattedContent}</div>
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Function to add score display
+            function addScoreDisplay(score) {
+                const scoreDiv = document.createElement('div');
+                scoreDiv.classList.add('score-display');
+                scoreDiv.innerHTML = `
+                    <div>Training Complete!</div>
+                    <div class="score-value">Score: ${score}</div>
+                `;
+                
+                chatMessages.appendChild(scoreDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
